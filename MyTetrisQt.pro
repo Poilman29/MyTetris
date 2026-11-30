@@ -17,4 +17,5 @@ HEADERS += \
     maincontroller.h \
     mainmodel.h \
     tetrominoe.h \
+    tetrominoefactory.h \
     wallview.h
