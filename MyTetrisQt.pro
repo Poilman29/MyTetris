@@ -3,6 +3,7 @@ QT += widgets core gui
 CONFIG += c++17
 
 SOURCES += \
+        TetrominoeFactory.cpp \
         block.cpp \
         main.cpp \
         maincontroller.cpp \
