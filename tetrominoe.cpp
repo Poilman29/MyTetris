@@ -32,31 +32,40 @@ void Tetrominoe::setType(TetrominoeType newType)
         relativeMatrix[1][3].setBlock(true,true,type);
         break;
     case TetrominoeType::O :
-        relativeMatrix[0][0].setBlock(true,true,type);
-        relativeMatrix[1][0].setBlock(true,true,type);
-        relativeMatrix[0][1].setBlock(true,true,type);
         relativeMatrix[1][1].setBlock(true,true,type);
+        relativeMatrix[1][2].setBlock(true,true,type);
+        relativeMatrix[2][1].setBlock(true,true,type);
+        relativeMatrix[2][2].setBlock(true,true,type);
         break;
     case TetrominoeType::T :
-        relativeMatrix[0][0].setBlock(true,true,type);
-        relativeMatrix[0][1].setBlock(true,true,type);
-        relativeMatrix[0][2].setBlock(true,true,type);
         relativeMatrix[1][1].setBlock(true,true,type);
+        relativeMatrix[1][2].setBlock(true,true,type);
+        relativeMatrix[1][3].setBlock(true,true,type);
+        relativeMatrix[2][2].setBlock(true,true,type);
         break;
     case TetrominoeType::L :
-        relativeMatrix[0][1].setBlock(true,true,type);
-        relativeMatrix[0][2].setBlock(true,true,type);
-        relativeMatrix[0][3].setBlock(true,true,type);
         relativeMatrix[1][1].setBlock(true,true,type);
-    case TetrominoeType::J :
-
+        relativeMatrix[1][2].setBlock(true,true,type);
+        relativeMatrix[1][3].setBlock(true,true,type);
+        relativeMatrix[2][1].setBlock(true,true,type);
         break;
-
+    case TetrominoeType::J :
+        relativeMatrix[1][0].setBlock(true,true,type);
+        relativeMatrix[1][1].setBlock(true,true,type);
+        relativeMatrix[1][2].setBlock(true,true,type);
+        relativeMatrix[2][2].setBlock(true,true,type);
+        break;
     case TetrominoeType::Z :
-
+        relativeMatrix[1][0].setBlock(true,true,type);
+        relativeMatrix[1][1].setBlock(true,true,type);
+        relativeMatrix[2][1].setBlock(true,true,type);
+        relativeMatrix[2][2].setBlock(true,true,type);
         break;
     case TetrominoeType::S :
-
+        relativeMatrix[1][2].setBlock(true,true,type);
+        relativeMatrix[1][3].setBlock(true,true,type);
+        relativeMatrix[2][1].setBlock(true,true,type);
+        relativeMatrix[2][2].setBlock(true,true,type);
         break;
     default:
         qInfo() << "Unknown Tetrominoe Type";
