@@ -13,8 +13,9 @@ MainController::MainController(MainModel* mainModel, int argc, char *argv[])
 
 int MainController::run()
 {
-    tetrominoe = new Tetrominoe(TetrominoeType::T);
-    // tetrominoe->setRotationState(0);
+    tetrominoe = new Tetrominoe(TetrominoeType::T,3);
+    // tetrominoFactory = new TetrominoeFactory();
+    // tetrominoe = tetrominoFactory->create();
 
     mainModel->setTetrominoe(tetrominoe);
     mainModel->updateModel();

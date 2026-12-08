@@ -1,11 +1,25 @@
 #include "tetrominoe.h"
 
 
-Tetrominoe::Tetrominoe(TetrominoeType type, QObject *parent)
-    : QObject{parent}
+Tetrominoe::Tetrominoe(TetrominoeType type, int size, QObject *parent)
+    : QObject{parent}, size(size)
 {
     position = QPoint(5,7);
+
+    relativeMatrix = new Block*;
+    for(int i=0 ; i< size ; i++){
+        relativeMatrix[i] = new Block[size];
+    }
+
     setType(type);
+}
+
+Tetrominoe::~Tetrominoe()
+{
+    for(int i=0 ; i< size ; i++){
+        delete relativeMatrix[i];
+    }
+    delete relativeMatrix;
 }
 
 
@@ -18,8 +32,8 @@ void Tetrominoe::setType(TetrominoeType newType)
 {
     type = newType;
 
-    for (int i=0 ; i<4 ; i++){
-        for (int j=0 ; j<4 ; j++){
+    for (int i=0 ; i<size ; i++){
+        for (int j=0 ; j<size ; j++){
             relativeMatrix[j][i].setBlock(false,false,type);
         }
     }
@@ -65,23 +79,23 @@ void Tetrominoe::setType(TetrominoeType newType)
 
 void Tetrominoe::rotate(bool clockWise)
 {
-    Block newRelativeMatrix[4][4];
+    Block newRelativeMatrix[size][size];
     if(clockWise){
-        for (int i = 0 ; i < 4 ; i++) {
-            for(int j=0 ; j < 4 ; j++){
-                newRelativeMatrix[i][j].setIsVisible(relativeMatrix[4-j-1][i].getIsVisible());
+        for (int i = 0 ; i < size ; i++) {
+            for(int j=0 ; j < size ; j++){
+                newRelativeMatrix[i][j].setIsVisible(relativeMatrix[size-j-1][i].getIsVisible());
             }
         }
     }
     else {
-        for (int i = 0 ; i < 4 ; i++) {
-            for(int j=0 ; j < 4 ; j++){
-                newRelativeMatrix[i][j].setIsVisible(relativeMatrix[j][4-i-1].getIsVisible());
+        for (int i = 0 ; i < size ; i++) {
+            for(int j=0 ; j < size ; j++){
+                newRelativeMatrix[i][j].setIsVisible(relativeMatrix[j][size-i-1].getIsVisible());
             }
         }
     }
-    for (int i = 0 ; i < 4 ; i++) {
-        for(int j=0 ; j < 4 ; j++){
+    for (int i = 0 ; i < size ; i++) {
+        for(int j=0 ; j < size ; j++){
             relativeMatrix[i][j].setIsVisible(newRelativeMatrix[i][j].getIsVisible());
         }
     }

@@ -4,12 +4,14 @@
 #include <QApplication>
 
 #include "mainmodel.h"
+#include "tetrominoefactory.h"
 
 class MainController
 {    
     QApplication* mainThread;
     MainModel* mainModel;
 
+    TetrominoeFactory* tetrominoFactory;
     Tetrominoe* tetrominoe;
 
 public:

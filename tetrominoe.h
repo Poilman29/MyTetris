@@ -14,14 +14,16 @@ class Tetrominoe : public QObject
 
     TetrominoeType type;
     QPoint position;
+    int size;
 
 public:
-    explicit Tetrominoe(TetrominoeType type, QObject *parent = nullptr);
+    explicit Tetrominoe(TetrominoeType type, int size, QObject *parent = nullptr);
+    ~Tetrominoe();
 
     QPoint getPosition() const;
     bool setPosition(QPoint newPosition);
 
-    Block relativeMatrix[4][4];
+    Block** relativeMatrix;
 
     TetrominoeType getType() const;
     void setType(TetrominoeType newType);
