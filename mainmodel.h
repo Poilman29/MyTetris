@@ -21,15 +21,15 @@ public:
     Tetrominoe *getTetrominoe() const;
     void setTetrominoe(Tetrominoe *newTetrominoe);
 
+    void updateModel();
+
 private :
-    // QVector<QVector<Block*>> matrix;
     Block matrix[20][10];
     Tetrominoe* tetrominoe;
 
     QTimer timer;
 
 public slots :
-    void updateModel();
     void changeTetrominoeType();
 
 signals:
