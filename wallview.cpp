@@ -1,8 +1,8 @@
 #include "wallview.h"
 
 
-WallView::WallView(MainModel *mainModel, QWidget *parent)
-    : QWidget(parent), mainModel(mainModel)
+WallView::WallView(MainModel *mainModel, MainController *mainController, QWidget *parent)
+    : QWidget(parent), mainModel(mainModel), mainController(mainController)
 {
     this->setupUi();
     connect(mainModel,&MainModel::modelUpdated,this,&WallView::updateView);

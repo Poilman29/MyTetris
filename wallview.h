@@ -10,15 +10,19 @@
 #include "common.h"
 #include "mainmodel.h"
 #include "tetrominoe.h"
+#include "maincontroller.h"
 
 class WallView : public QWidget
 {
     Q_OBJECT
 
     MainModel* mainModel;
+    MainController* mainController;
 
 public:
-    WallView(MainModel* mainModel, QWidget *parent = nullptr);
+    WallView(MainModel* mainModel,
+             MainController* mainController,
+             QWidget *parent = nullptr);
     ~WallView();
 
 public slots:

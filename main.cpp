@@ -7,7 +7,7 @@ int main(int argc, char *argv[])
 {
     MainModel model;
     MainController controller(&model, argc, argv);
-    WallView w(&model);
+    WallView w(&model, &controller);
     w.show();
     return controller.run();
 }
