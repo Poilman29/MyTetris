@@ -5,7 +5,6 @@ WallView::WallView(MainModel *mainModel, MainController *mainController, QWidget
     : QWidget(parent), mainModel(mainModel), mainController(mainController)
 {
     this->setupUi();
-    // connect(mainModel,&MainModel::modelUpdated,this,&WallView::updateView);
 }
 
 WallView::~WallView()

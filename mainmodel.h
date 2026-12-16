@@ -27,6 +27,7 @@ public:
     void setTetrominoe(Tetrominoe *newTetrominoe);
 
     void updateModel();
+    void changeTetrominoeType();
 
 private :
     Block matrix[20][10];
@@ -34,11 +35,8 @@ private :
 
     MainController* mainController;
 
-public slots :
-    void changeTetrominoeType();
-
-// signals:
-//     void modelUpdated();
+// public slots :
+//     void changeTetrominoeType();
 
 };
 
