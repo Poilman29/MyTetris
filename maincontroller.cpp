@@ -16,6 +16,11 @@ void MainController::setWallViewReference(WallView* wallView)
     this->wallView = wallView;
 }
 
+void MainController::modelUpdated()
+{
+    this->wallView->updateView();
+}
+
 int MainController::run()
 {
     tetrominoe = new Tetrominoe(TetrominoeType::T);

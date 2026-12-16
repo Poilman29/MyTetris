@@ -28,7 +28,7 @@ public:
              QWidget *parent = nullptr);
     ~WallView();
 
-public slots:
+// public slots:
 
     void updateView();
 

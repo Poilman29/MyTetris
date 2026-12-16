@@ -24,6 +24,8 @@ public:
 
     void setWallViewReference(WallView* wallView);
 
+    void modelUpdated();
+
     int run();
 };
 

@@ -37,8 +37,8 @@ private :
 public slots :
     void changeTetrominoeType();
 
-signals:
-    void modelUpdated();
+// signals:
+//     void modelUpdated();
 
 };
 

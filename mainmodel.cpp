@@ -46,7 +46,8 @@ void MainModel::updateModel()
         }
     }
 
-    emit modelUpdated();
+    this->mainController->modelUpdated();
+    // emit modelUpdated();
 }
 
 void MainModel::changeTetrominoeType()
