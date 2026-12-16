@@ -6,7 +6,7 @@ MainModel::MainModel(QObject *parent)
 
 }
 
-void MainModel::setController(MainController *mainController)
+void MainModel::setControllerReference(MainController *mainController)
 {
     this->mainController = mainController;
 }

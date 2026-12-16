@@ -11,7 +11,7 @@ MainController::MainController(MainModel* mainModel, int argc, char *argv[])
      delete mainThread;
 }
 
-void MainController::addWallViewReference(WallView* wallView)
+void MainController::setWallViewReference(WallView* wallView)
 {
     this->wallView = wallView;
 }
@@ -19,7 +19,6 @@ void MainController::addWallViewReference(WallView* wallView)
 int MainController::run()
 {
     tetrominoe = new Tetrominoe(TetrominoeType::T);
-    // tetrominoe->setRotationState(0);
 
     mainModel->setTetrominoe(tetrominoe);
     mainModel->updateModel();

@@ -22,7 +22,7 @@ public:
     MainController(MainModel *mainModel, int argc, char *argv[]);
     ~MainController();
 
-    void addWallViewReference(WallView* wallView);
+    void setWallViewReference(WallView* wallView);
 
     int run();
 };

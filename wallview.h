@@ -9,8 +9,11 @@
 
 #include "common.h"
 #include "mainmodel.h"
-#include "tetrominoe.h"
 #include "maincontroller.h"
+#include "tetrominoe.h"
+
+class MainModel;
+class MainController;
 
 class WallView : public QWidget
 {

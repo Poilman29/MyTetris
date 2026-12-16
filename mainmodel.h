@@ -19,7 +19,7 @@ class MainModel : public QObject
 public:
     explicit MainModel(QObject *parent = nullptr);
 
-    void setController(MainController *mainController);
+    void setControllerReference(MainController *mainController);
 
     Block& getBlock(int x, int y);
 
