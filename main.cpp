@@ -9,6 +9,7 @@ int main(int argc, char *argv[])
     MainController controller(&model, argc, argv);
     model.setController(&controller);
     WallView w(&model, &controller);
+    controller.addWallViewReference(&w);
     w.show();
     return controller.run();
 }

@@ -4,8 +4,10 @@
 #include <QApplication>
 
 #include "mainmodel.h"
+#include "wallview.h"
 
 class MainModel;
+class WallView;
 
 class MainController
 {    
@@ -14,9 +16,14 @@ class MainController
 
     Tetrominoe* tetrominoe;
 
+    WallView* wallView;
+
 public:
     MainController(MainModel *mainModel, int argc, char *argv[]);
     ~MainController();
+
+    void addWallViewReference(WallView* wallView);
+
     int run();
 };
 
