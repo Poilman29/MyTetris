@@ -5,6 +5,8 @@
 
 #include "mainmodel.h"
 
+class MainModel;
+
 class MainController
 {    
     QApplication* mainThread;

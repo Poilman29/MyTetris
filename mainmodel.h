@@ -9,12 +9,17 @@
 #include <math.h>
 
 #include "tetrominoe.h"
+#include "maincontroller.h"
+
+class MainController;
 
 class MainModel : public QObject
 {
     Q_OBJECT
 public:
     explicit MainModel(QObject *parent = nullptr);
+
+    void setController(MainController *mainController);
 
     Block& getBlock(int x, int y);
 
@@ -27,7 +32,7 @@ private :
     Block matrix[20][10];
     Tetrominoe* tetrominoe;
 
-    QTimer timer;
+    MainController* mainController;
 
 public slots :
     void changeTetrominoeType();

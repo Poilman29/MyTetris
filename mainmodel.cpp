@@ -6,6 +6,11 @@ MainModel::MainModel(QObject *parent)
 
 }
 
+void MainModel::setController(MainController *mainController)
+{
+    this->mainController = mainController;
+}
+
 Block& MainModel::getBlock(int x, int y)
 {
     return matrix[y][x];
