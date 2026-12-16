@@ -1,10 +1,6 @@
 #ifndef MAINMODEL_H
 #define MAINMODEL_H
 
-#include <QObject>
-#include <QVector>
-#include <QDebug>
-#include <QTimer>
 #include <ostream>
 #include <math.h>
 
@@ -13,11 +9,10 @@
 
 class MainController;
 
-class MainModel : public QObject
+class MainModel
 {
-    Q_OBJECT
 public:
-    explicit MainModel(QObject *parent = nullptr);
+    explicit MainModel();
 
     void setControllerReference(MainController *mainController);
 
@@ -34,10 +29,6 @@ private :
     Tetrominoe* tetrominoe;
 
     MainController* mainController;
-
-// public slots :
-//     void changeTetrominoeType();
-
 };
 
 #endif // MAINMODEL_H

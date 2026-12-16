@@ -1,7 +1,6 @@
 #include "mainmodel.h"
 
-MainModel::MainModel(QObject *parent)
-    : QObject{parent}
+MainModel::MainModel()
 {
 
 }
@@ -47,7 +46,6 @@ void MainModel::updateModel()
     }
 
     this->mainController->modelUpdated();
-    // emit modelUpdated();
 }
 
 void MainModel::changeTetrominoeType()

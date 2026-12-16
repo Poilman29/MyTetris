@@ -1,8 +1,6 @@
 #include "tetrominoe.h"
 
-
-Tetrominoe::Tetrominoe(TetrominoeType type, QObject *parent)
-    : QObject{parent}
+Tetrominoe::Tetrominoe(TetrominoeType type)
 {
     position = QPoint(5,7);
     setType(type);
@@ -68,7 +66,7 @@ void Tetrominoe::setType(TetrominoeType newType)
         relativeMatrix[2][2].setBlock(true,true,type);
         break;
     default:
-        qInfo() << "Unknown Tetrominoe Type";
+        std::cout << "Unknown Tetrominoe Type" << std::endl;
     }
 }
 
@@ -95,7 +93,6 @@ void Tetrominoe::rotate(bool clockWise)
         }
     }
 }
-
 
 QPoint Tetrominoe::getPosition() const
 {
