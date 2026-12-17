@@ -7,6 +7,7 @@ WallView::WallView(MainModel *mainModel, MainController *mainController, QWidget
     this->setupUi();
 }
 
+
 WallView::~WallView()
 {
 
@@ -23,6 +24,7 @@ void WallView::setupUi()
 
     QMetaObject::connectSlotsByName(this);
 }
+
 
 void WallView::paintEvent(QPaintEvent *event)
 {
@@ -53,8 +55,6 @@ void WallView::paintEvent(QPaintEvent *event)
         }
     }
 }
-
-
 
 
 void WallView::updateView()
@@ -111,6 +111,7 @@ void WallView::setBlockColor(QPainter &painter, Block &block)
     }
 }
 
+
 void WallView::keyPressEvent(QKeyEvent *event)
 {
     // Tetrominoe* currentTetrominoe = this->mainModel->getTetrominoe();
@@ -118,16 +119,12 @@ void WallView::keyPressEvent(QKeyEvent *event)
 
     switch(event->key())
     {
-    case Qt::Key_Left:
-        // this->mainModel->rotate(true);
+    case Qt::Key_Left:        
         this->mainModel->getTetrominoe()->rotate(false);
         break;
-
     case Qt::Key_Right:
-        // this->mainModel->rotate(false);
         this->mainModel->getTetrominoe()->rotate(true);
         break;
-
     case Qt::Key_Down:
         this->mainModel->changeTetrominoeType();
         break;

@@ -28,8 +28,8 @@ void MainModel::setTetrominoe(Tetrominoe *newTetrominoe)
 
 void MainModel::updateModel()
 {
-    int x= tetrominoe->getPosition().x();
-    int y= tetrominoe->getPosition().y();
+    int x= tetrominoe->getPosition().x;
+    int y= tetrominoe->getPosition().y;
 
     //qInfo() << "x = " << x << " y = " << y;
 

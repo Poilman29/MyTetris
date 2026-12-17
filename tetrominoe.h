@@ -1,22 +1,25 @@
 #ifndef TETROMINOE_H
 #define TETROMINOE_H
 
-#include <QPoint>
 #include <iostream>
 
 #include "block.h"
 
+struct Point{
+    int x;
+    int y;
+};
 
 class Tetrominoe
 {    
     TetrominoeType type;
-    QPoint position;
+    Point position;
 
 public:    
     explicit Tetrominoe(TetrominoeType type);
 
-    QPoint getPosition() const;
-    bool setPosition(QPoint newPosition);
+    Point getPosition() const;
+    bool setPosition(Point newPosition);
 
     Block relativeMatrix[4][4];
 

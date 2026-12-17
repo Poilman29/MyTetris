@@ -15,7 +15,7 @@ struct Block{
     TetrominoeType m_tetrominoType = None;
 
     // TODO
-    // QPoint coordinates
+    // Point coordinates
     // bool m_exists; // instead of visible
 
 public:

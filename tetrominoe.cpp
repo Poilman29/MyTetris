@@ -2,7 +2,7 @@
 
 Tetrominoe::Tetrominoe(TetrominoeType type)
 {
-    position = QPoint(5,7);
+    position = {5,7};
     setType(type);
 }
 
@@ -94,17 +94,17 @@ void Tetrominoe::rotate(bool clockWise)
     }
 }
 
-QPoint Tetrominoe::getPosition() const
+Point Tetrominoe::getPosition() const
 {
     return position;
 }
 
-bool Tetrominoe::setPosition(QPoint newPosition)
+bool Tetrominoe::setPosition(Point newPosition)
 {
-    if( (newPosition.x() > 20) && (newPosition.x() <0) ){
+    if( (newPosition.x > 20) && (newPosition.x <0) ){
         //qInfo()  << " new Tetrominoe in x = " <<  newPosition.x() << " is not allowed" ;
         return false;
-    }else if(newPosition.y() < 0){
+    }else if(newPosition.y < 0){
         //qInfo()  << " new Tetrominoe in y = " <<  newPosition.y() << " is not allowed" ;
         return false;
     }
