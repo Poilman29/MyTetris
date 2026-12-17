@@ -10,6 +10,10 @@ struct Point{
     int y;
 };
 
+enum class Move{
+    UP,DOWN,LEFT,RIGHT
+};
+
 class Tetrominoe
 {    
     TetrominoeType type;
@@ -20,6 +24,8 @@ public:
 
     Point getPosition() const;
     bool setPosition(Point newPosition);
+
+    bool move(Move direction);
 
     Block relativeMatrix[4][4];
 

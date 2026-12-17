@@ -114,21 +114,30 @@ void WallView::setBlockColor(QPainter &painter, Block &block)
 
 void WallView::keyPressEvent(QKeyEvent *event)
 {
-    // Tetrominoe* currentTetrominoe = this->mainModel->getTetrominoe();
+    Tetrominoe* currentTetrominoe = this->mainModel->getTetrominoe();
     // int currentTetrominoeType = static_cast<int>(currentTetrominoe->getType());
 
     switch(event->key())
     {
-    case Qt::Key_Left:        
-        this->mainModel->getTetrominoe()->rotate(false);
+    case Qt::Key_Left:
+        currentTetrominoe->move(Move::LEFT);
         break;
-    case Qt::Key_Right:
-        this->mainModel->getTetrominoe()->rotate(true);
+    case Qt::Key_Right:        
+        currentTetrominoe->move(Move::RIGHT);
         break;
-    case Qt::Key_Down:
-        this->mainModel->changeTetrominoeType();
+    case Qt::Key_Down:        
+        currentTetrominoe->move(Move::DOWN);
         break;
     case Qt::Key_Up:
+        currentTetrominoe->move(Move::UP);
+        break;
+    case Qt::Key_R:
+        this->mainModel->getTetrominoe()->rotate(true);
+        break;
+    case Qt::Key_T:
+        this->mainModel->getTetrominoe()->rotate(false);
+        break;
+    case Qt::Key_Space:
         this->mainModel->changeTetrominoeType();
         break;
     default :

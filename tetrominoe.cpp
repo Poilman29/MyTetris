@@ -111,3 +111,24 @@ bool Tetrominoe::setPosition(Point newPosition)
     position = newPosition;
     return true;
 }
+
+
+bool Tetrominoe::move(Move direction)
+{
+    switch (direction) {
+    case Move::LEFT:
+        return this->setPosition({this->getPosition().x-1,this->getPosition().y});
+        break;
+    case Move::RIGHT:
+        return this->setPosition({this->getPosition().x+1,this->getPosition().y});
+        break;
+    case Move::DOWN:
+        return this->setPosition({this->getPosition().x,this->getPosition().y+1});
+        break;
+    case Move::UP:
+        return this->setPosition({this->getPosition().x,this->getPosition().y-1});
+        break;
+    default:
+        return false;
+    }
+}
